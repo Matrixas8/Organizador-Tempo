@@ -1,0 +1,307 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Tempo, planificador ágil</title>
+<meta name="claude:search" content="Página de presentación de Tempo, una app personal para estudiar y trabajar con Scrum. Explica el tablero kanban, el backlog, los sprints con burndown, el roadmap de hitos, el pomodoro, el seguidor de hábitos y el diario de emociones. Se ve como un cielo nocturno con una constelación de funciones y secciones claras debajo. Landing page, sitio de producto.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@500;700&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE occasion: a product site, calm and night-lit
+   IDEA a star chart: every feature is a star in one constellation, like the app's own emotion diary
+   PICTURE the hero constellation drawn across a night band, each star labelled and linked to its section
+   COLOUR night #141B3A→#2A2158, star cream #FFE9F1, lapacho pink #F27BAA / #C2417A, white and ink below
+   TYPE Familjen Grotesk 700 + Figtree
+   LAYOUT laptop: nav, title top-left, constellation filling the band; phone: title, then constellation, then sections stacked */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0d121d);--ink:light-dark(#172033,#e9edf5);--muted:light-dark(#566179,#9aa5ba);--line:light-dark(#e1e5ee,#253047);--soft:light-dark(#f4f5fa,#151c2b);--pink:light-dark(#c2417a,#f27baa);--onpink:light-dark(#fff,#22101a);--night1:#131a38;--night2:#2a2158;--star:#ffe9f1}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 Figtree,"Segoe UI",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Familjen Grotesk",Figtree,system-ui,sans-serif;line-height:1.05;letter-spacing:-.02em;margin:0}
+h2{font-size:clamp(30px,4vw,44px)}
+h3{font-size:20px;line-height:1.2;margin-bottom:6px}
+p{margin:0}
+a{color:inherit}
+.wrap{max-width:1240px;margin:0 auto}
+.band{padding-block:clamp(48px,7vw,96px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:12px 20px;border-radius:12px;font-weight:700;text-decoration:none;font-size:16px;border:1.5px solid transparent;transition:transform .12s,background-color .15s}
+.btn:active{transform:scale(.97)}
+.btn.main{background:#f7a8c8;color:#2a1020}
+.btn.main:hover{background:#ffc2db}
+.btn.ghost{border-color:rgba(255,255,255,.35);color:#fff}
+.btn.ghost:hover{background:rgba(255,255,255,.08)}
+:focus-visible{outline:3px solid #f7a8c8;outline-offset:3px}
+/* noche */
+.night{padding-bottom:clamp(40px,6vw,80px);background:linear-gradient(160deg,var(--night1) 0%,#1d2552 55%,var(--night2) 100%);color:#eef1fa;margin-top:calc(-1*env(safe-area-inset-top,0px));padding-top:calc(env(safe-area-inset-top,0px) + 18px)}
+nav{display:flex;align-items:center;gap:20px;flex-wrap:wrap}
+.logo{display:flex;align-items:center;gap:10px;font:700 22px "Familjen Grotesk",sans-serif;text-decoration:none;color:#fff}
+.logo svg{width:28px;height:28px}
+nav .links{display:flex;gap:4px;margin-left:auto;flex-wrap:wrap}
+nav .links a{color:#c7cee6;text-decoration:none;padding:8px 12px;border-radius:999px;font-weight:600;font-size:15px}
+nav .links a:hover{color:#fff;background:rgba(255,255,255,.08)}
+.hero{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:24px;align-items:center;padding-block:clamp(28px,5vw,56px) 0}
+.hero h1{font-size:clamp(40px,5.6vw,68px);color:#fff}
+.hero p{font-size:18px;color:#c7cee6;max-width:34em;margin:20px 0 28px}
+.hero .ctas{display:flex;gap:12px;flex-wrap:wrap}
+.fig{position:relative;height:clamp(360px,44vw,520px)}
+.fig svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.fig a{text-decoration:none}
+.fig text{font:600 14px Figtree,sans-serif;fill:#eef1fa;paint-order:stroke;stroke:#1b2350;stroke-width:5px;stroke-linejoin:round}
+.fig .sub{font-weight:500;font-size:12.5px;fill:#aeb7d6}
+.fig a:hover circle.core,.fig a:focus circle.core{fill:#f7a8c8}
+@keyframes draw{from{stroke-dashoffset:var(--len)}to{stroke-dashoffset:0}}
+.fig .route{animation:draw 2.4s .3s ease-out both}
+@media(prefers-reduced-motion:reduce){.fig .route{animation:none}}
+/* secciones */
+.sec{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(28px,5vw,72px);align-items:center}
+.sec.flip>.copy{order:2}
+.sec .lead{font-size:18px;color:var(--muted);margin:14px 0 26px;max-width:34em}
+.feats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 28px}
+.feats p{color:var(--muted);font-size:15.5px}
+.tint{background:var(--soft)}
+.mock{background:var(--bg);border:1px solid var(--line);border-radius:20px;padding:18px;box-shadow:0 1px 2px rgba(23,32,51,.06),0 24px 48px -28px rgba(23,32,51,.4)}
+.tint .mock{background:light-dark(#fff,#1b2436)}
+/* mock tablero */
+.board{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.col h4{margin:0 0 8px;font:700 13px Figtree,sans-serif;display:flex;align-items:center;gap:6px}
+.col h4::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--st)}
+.card{background:var(--soft);border-radius:10px;padding:9px 10px 8px 13px;font-size:13px;line-height:1.3;margin-bottom:8px;position:relative;font-weight:600}
+.tint .card{background:light-dark(#f4f5fa,#232d42)}
+.card::before{content:"";position:absolute;left:0;top:8px;bottom:8px;width:3px;border-radius:0 3px 3px 0;background:var(--c)}
+.card small{display:block;font-weight:500;color:var(--muted);margin-top:4px}
+.done .card{color:var(--muted);text-decoration:line-through}
+/* mock backlog */
+.row{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:12px;align-items:center;padding:11px 4px;border-top:1px solid var(--line);font-size:15px}
+.row:first-of-type{border-top:0}
+.mo{font:700 11px Figtree,sans-serif;padding:3px 7px;border-radius:6px;color:var(--m);background:color-mix(in srgb,var(--m) 16%,transparent)}
+.row small{color:var(--muted);display:block;font-size:13px}
+.h{font-weight:700;white-space:nowrap}
+.dod{margin-top:14px;padding:12px;border-radius:12px;background:var(--soft);font-size:14px}
+.dod div{display:flex;gap:8px;align-items:center;margin-top:6px}
+.dod i{width:16px;height:16px;border-radius:4px;border:1.5px solid var(--muted);display:inline-block;flex:none}
+.dod i.on{background:#2fa36b;border-color:#2fa36b}
+/* medir */
+.duo{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,2fr);gap:14px}
+.mtitle{font-weight:700;font-size:14px;margin-bottom:8px}
+.duo svg{width:100%;height:auto;display:block;max-width:300px;margin:0 auto}
+.duo text{font:12px Figtree,sans-serif;fill:var(--muted)}
+/* cuidarte */
+.care{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px;align-items:stretch}
+.sky{background:linear-gradient(180deg,#0b1229,#24205a);border-radius:14px;padding:6px}
+.sky svg{width:100%;height:auto;display:block}
+.rings{display:flex;flex-direction:column;justify-content:space-around;gap:10px}
+.ring{display:flex;align-items:center;gap:12px;font-weight:600;font-size:15px}
+.ring small{display:block;color:var(--muted);font-weight:500}
+/* datos y empezar */
+.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px;margin-top:36px}
+.grid3 p{color:var(--muted)}
+.keys{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}
+kbd{font:700 13px Figtree,sans-serif;padding:3px 8px;border:1px solid var(--line);border-bottom-width:3px;border-radius:6px;background:var(--bg)}
+.steps{list-style:none;padding:0;margin:36px 0 0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px;counter-reset:s}
+.steps li{counter-increment:s}
+.steps li::before{content:counter(s);display:grid;place-items:center;width:40px;height:40px;border-radius:50%;background:#f7a8c8;color:#2a1020;font:700 18px "Familjen Grotesk",sans-serif;margin-bottom:14px}
+.steps p{color:#c7cee6}
+.close{padding-bottom:clamp(48px,7vw,96px)}
+.close .wrap{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:24px;align-items:end}
+footer{border-top:1px solid rgba(255,255,255,.12);margin-top:56px;padding-top:24px;display:flex;flex-wrap:wrap;gap:12px 28px;color:#aeb7d6;font-size:14.5px}
+@media(max-width:900px){.hero,.sec{grid-template-columns:1fr}.sec.flip>.copy{order:0}.close .wrap{grid-template-columns:1fr}}
+@media(max-width:600px){nav .links{display:none}nav .btn{margin-left:auto;padding:9px 14px;font-size:15px}.feats,.grid3,.steps{grid-template-columns:1fr}.board{grid-template-columns:repeat(2,minmax(0,1fr))}.duo,.care{grid-template-columns:1fr}.fig{height:380px}.fig text{font-size:12.5px}.fig .sub{display:none}}
+</style>
+</head>
+<body>
+
+<header class="band night" id="inicio">
+ <div class="wrap">
+  <nav aria-label="Principal">
+   <a class="logo" href="#inicio"><svg viewBox="0 0 28 28" aria-hidden="true"><rect width="28" height="28" rx="8" fill="#2a2158"/><path d="M7 19 L12 9 L17 15 L22 7" fill="none" stroke="#f7a8c8" stroke-width="1.4"/><circle cx="7" cy="19" r="2" fill="#fff"/><circle cx="12" cy="9" r="2.2" fill="#ffe9f1"/><circle cx="17" cy="15" r="1.8" fill="#fff"/><circle cx="22" cy="7" r="2" fill="#f7a8c8"/></svg>Tempo</a>
+   <div class="links"><a href="#planificar">Planificar</a><a href="#hacer">Hacer</a><a href="#medir">Medir</a><a href="#cuidarte">Cuidarte</a><a href="#empezar">Empezar</a></div>
+   <a class="btn main" href="https://tempo-88-dc9ba.web.app/">Abrir Tempo</a>
+  </nav>
+  <div class="hero">
+   <div>
+    <h1>Tu cursada, planificada como un sprint</h1>
+    <p>Tempo es un tablero personal para estudiar y trabajar con Scrum: backlog, sprints, pomodoro, hábitos y un diario de emociones, sincronizado con tu cuenta de Google.</p>
+    <div class="ctas"><a class="btn main" href="https://tempo-88-dc9ba.web.app/">Abrir Tempo</a><a class="btn ghost" href="#planificar">Ver qué trae</a></div>
+   </div>
+   <div class="fig" id="sky" role="img" aria-label="Constelación con las funciones de Tempo: Backlog, Tablero, Pomodoro, Semana, Sprints, Roadmap, Hábitos y Diario"></div>
+  </div>
+ </div>
+</header>
+
+<section class="band" id="planificar">
+ <div class="wrap sec">
+  <div class="copy">
+   <h2>Todo lo pendiente, en un solo lugar</h2>
+   <p class="lead">Cargá cada TP, parcial y lectura en el backlog. Después elegís qué entra en cada sprint según el tiempo que tenés.</p>
+   <div class="feats">
+    <div><h3>Prioridad MoSCoW</h3><p>Must, Should, Could o Won't en cada tarea, y el backlog se ordena solo por prioridad y plazo.</p></div>
+    <div><h3>Épicas</h3><p>Un trabajo grande, como un TP de cuatro fases, se divide en tareas con horas y DoD en una sola carga.</p></div>
+    <div><h3>Definition of Done</h3><p>Cada tarea tiene su checklist. Cuando marcás el último criterio, pasa sola a Hecho.</p></div>
+    <div><h3>Estimaciones que aprenden</h3><p>Tempo compara con tus tareas terminadas y te sugiere cuántas horas te va a llevar.</p></div>
+   </div>
+  </div>
+  <div class="mock" aria-label="Ejemplo de backlog">
+   <div class="row"><span class="mo" style="--m:#d33f49">M</span><div>F2: Configurar transform-set ESP y ACL<small>Redes Avanzadas · vence el jueves</small></div><span class="h">1 h</span></div>
+   <div class="row"><span class="mo" style="--m:#c28a12">S</span><div>Repasar Unidad 2 de Ciencia de Datos<small>Ciencia de Datos · sugerido 2 h según 3 tareas parecidas</small></div><span class="h">2 h</span></div>
+   <div class="row"><span class="mo" style="--m:#c28a12">S</span><div>Implementar un AG simple en Python<small>Inteligencia Artificial · épica Unidad 3</small></div><span class="h">3 h</span></div>
+   <div class="row"><span class="mo" style="--m:#2fa36b">C</span><div>Leer capítulo 11 de Wilke<small>Ciencia de Datos</small></div><span class="h">3 h</span></div>
+   <div class="dod"><b>Definition of Done</b>
+    <div><i class="on"></i>Ping exitoso entre las redes a proteger</div>
+    <div><i class="on"></i>Tabla de direccionamiento completa</div>
+    <div><i></i>Copia del proyecto GNS3 guardada</div>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section class="band tint" id="hacer">
+ <div class="wrap sec flip">
+  <div class="copy">
+   <h2>Del plan a la práctica, sin vueltas</h2>
+   <p class="lead">El tablero muestra el sprint en curso. Arrastrás las tarjetas entre columnas, o las avanzás con un toque desde el celular.</p>
+   <div class="feats">
+    <div><h3>Tablero kanban</h3><p>Por hacer, En curso, En revisión y Hecho, con el color de cada materia y el plazo a la vista.</p></div>
+    <div><h3>Pomodoro flotante</h3><p>Tiempos editables y guardados para cada actividad. Cada enfoque suma horas a la tarea vinculada.</p></div>
+    <div><h3>Tu semana fija</h3><p>Las clases y actividades que se repiten, en una grilla de lunes a domingo.</p></div>
+    <div><h3>Deshacer siempre</h3><p>Mover, devolver al backlog o eliminar se deshace con un toque durante unos segundos.</p></div>
+   </div>
+  </div>
+  <div class="mock board" aria-label="Ejemplo de tablero">
+   <div class="col" style="--st:#8e9ab4"><h4>Por hacer</h4><div class="card" style="--c:#2f5bea">Crear y aplicar el crypto map<small>1 h · vence hoy</small></div><div class="card" style="--c:#3e9b3a">Leer capítulo 11<small>3 h</small></div></div>
+   <div class="col" style="--st:#e0a82e"><h4>En curso</h4><div class="card" style="--c:#3e9b3a">Repasar Unidad 2<small>2 h · 🍅 1 de 4</small></div></div>
+   <div class="col" style="--st:#8b6cf0"><h4>En revisión</h4><div class="card" style="--c:#2f5bea">Relevar topología<small>DoD 2 de 3</small></div></div>
+   <div class="col done" style="--st:#2fa36b"><h4>Hecho</h4><div class="card" style="--c:#2f5bea">Arrancar GNS3<small>0,5 h</small></div></div>
+  </div>
+ </div>
+</section>
+
+<section class="band" id="medir">
+ <div class="wrap sec">
+  <div class="copy">
+   <h2>Mirá cómo te fue, y ajustá</h2>
+   <p class="lead">Cada sprint deja números claros y un momento para pensar qué cambiar en el siguiente.</p>
+   <div class="feats">
+    <div><h3>Burndown</h3><p>Las horas que quedan contra la línea ideal, día por día, con sprints de 1 o 2 semanas.</p></div>
+    <div><h3>Retrospectiva estrella</h3><p>Seguir, hacer más, hacer menos, dejar y comenzar. Las ideas nuevas pasan al backlog.</p></div>
+    <div><h3>Roadmap de hitos</h3><p>Parciales, entregas y congresos en un calendario, con eventos de varios días como una sola barra.</p></div>
+    <div><h3>Notas de parciales</h3><p>Cargás la nota de cada examen y Tempo calcula tu promedio sobre 10.</p></div>
+   </div>
+  </div>
+  <div class="mock duo">
+   <div><div class="mtitle">Burndown del sprint 5</div>
+    <svg viewBox="0 0 300 170" role="img" aria-label="Las horas restantes bajan de 22 a 6 en ocho días, siguiendo de cerca la línea ideal">
+     <g stroke="var(--line)"><line x1="26" x2="292" y1="20" y2="20"/><line x1="26" x2="292" y1="75" y2="75"/><line x1="26" x2="292" y1="130" y2="130"/></g>
+     <text x="20" y="24" text-anchor="end">22</text><text x="20" y="79" text-anchor="end">11</text><text x="20" y="134" text-anchor="end">0</text>
+     <line x1="26" y1="20" x2="292" y2="130" stroke="var(--muted)" stroke-dasharray="5 4" stroke-width="1.5"/>
+     <polyline points="26,20 52,28 78,28 104,50 130,58 156,72 182,82 208,92 220,100" fill="none" stroke="var(--pink)" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+     <circle cx="220" cy="100" r="4.5" fill="var(--pink)"/>
+     <text x="226" y="96" style="fill:var(--ink);font-weight:700">6 h</text>
+     <text x="26" y="156">Lun</text><text x="292" y="156" text-anchor="end">Dom</text>
+    </svg></div>
+   <div><div class="mtitle">Retro estrella</div>
+    <svg viewBox="0 0 160 160" role="img" aria-label="Estrella de retrospectiva con cinco sectores">
+     <g id="fish"></g>
+    </svg></div>
+  </div>
+ </div>
+</section>
+
+<section class="band tint" id="cuidarte">
+ <div class="wrap sec flip">
+  <div class="copy">
+   <h2>Estudiar también es cuidarte</h2>
+   <p class="lead">Rendir bien depende de cómo dormís, cómo te sentís y qué hábitos sostenés. Tempo lo registra al lado de tus tareas.</p>
+   <div class="feats">
+    <div><h3>Diario de emociones</h3><p>Marcás cómo te sentiste cada día, aunque sean varias emociones, y se arma una constelación del mes.</p></div>
+    <div><h3>Seguidor de hábitos</h3><p>Los hábitos que quieras, los días que tocan y un porcentaje de cumplimiento con gráfico de rosca.</p></div>
+    <div><h3>Sugerencias para ajustar</h3><p>Te avisa qué hábito cuesta, cuál va muy bien y qué día de la semana se te complica.</p></div>
+    <div><h3>Notas del día</h3><p>Una nota por día, con navegación por fechas y la lista de notas del mes.</p></div>
+   </div>
+  </div>
+  <div class="mock care">
+   <div class="sky"><svg id="diary" viewBox="0 0 180 230" role="img" aria-label="Constelación de emociones de dos semanas"></svg></div>
+   <div class="rings" id="rings"></div>
+  </div>
+ </div>
+</section>
+
+<section class="band" id="datos">
+ <div class="wrap">
+  <h2>Tus datos, en tu cuenta</h2>
+  <div class="grid3">
+   <div><h3>Sincronizado con Google</h3><p>Entrás con tu cuenta y tus tareas, notas y hasta el fondo de pantalla aparecen igual en la compu y en el celular.</p></div>
+   <div><h3>Hecho para el celular</h3><p>Barra de pestañas abajo, columnas que se deslizan de a una y ventanas a pantalla completa.</p></div>
+   <div><h3>Atajos de teclado</h3><p>Cambiá de pestaña sin el mouse, creá tareas y abrí el pomodoro.</p><div class="keys"><kbd>1</kbd>…<kbd>8</kbd> pestañas <kbd>N</kbd> nueva tarea <kbd>P</kbd> pomodoro</div></div>
+  </div>
+ </div>
+</section>
+
+<section class="band night close" id="empezar">
+ <div class="wrap">
+  <h2 style="color:#fff">Empezar lleva un minuto</h2>
+  <ol class="steps">
+   <li><h3>Entrá con Google</h3><p>Abrí Tempo y tocá Entrar con Google arriba a la derecha.</p></li>
+   <li><h3>Creá tu primer sprint</h3><p>Elegí si dura 1 o 2 semanas y cuántas horas por día le dedicás.</p></li>
+   <li><h3>Cargá el backlog</h3><p>Pegá un TP como épica y dividilo en tareas con horas y DoD.</p></li>
+  </ol>
+  <p style="margin-top:40px"><a class="btn main" href="https://tempo-88-dc9ba.web.app/">Abrir Tempo</a></p>
+  <footer><span>Tempo, proyecto personal de Matías Machado</span><span>Ingeniería en Sistemas, UTN Facultad Regional Resistencia</span><span>Hecho con HTML, JavaScript y Firebase</span></footer>
+ </div>
+</section>
+
+<script>
+{
+const NS='http://www.w3.org/2000/svg';
+const stars=[
+ {n:'Backlog',s:'todo lo pendiente',x:.08,y:.72,h:'#planificar'},
+ {n:'Tablero',s:'kanban del sprint',x:.25,y:.46,h:'#hacer'},
+ {n:'Pomodoro',s:'enfoque con tiempo',x:.40,y:.66,h:'#hacer'},
+ {n:'Semana',s:'clases fijas',x:.50,y:.30,h:'#hacer'},
+ {n:'Sprints',s:'burndown y retro',x:.66,y:.52,h:'#medir'},
+ {n:'Roadmap',s:'hitos y notas',x:.78,y:.20,h:'#medir'},
+ {n:'Hábitos',s:'cumplimiento',x:.84,y:.74,h:'#cuidarte'},
+ {n:'Diario',s:'emociones del mes',x:.95,y:.44,h:'#cuidarte'}];
+const box=document.getElementById('sky');
+let seed=7;const rnd=()=>(seed=seed*16807%2147483647)/2147483647;
+const draw=()=>{
+ const W=box.clientWidth,H=box.clientHeight,narrow=W<520;
+ const mx=narrow?48:70,my=36;
+ const P=stars.map(s=>({...s,X:mx+s.x*(W-2*mx),Y:my+s.y*(H-2*my-20)}));
+ seed=7;let dust='';
+ for(let i=0;i<90;i++)dust+=`<circle cx="${(rnd()*W).toFixed(1)}" cy="${(rnd()*H).toFixed(1)}" r="${(rnd()*1.2+.3).toFixed(2)}" fill="#fff" opacity="${(rnd()*.5+.15).toFixed(2)}"/>`;
+ const d=P.map((p,i)=>(i?'L':'M')+p.X.toFixed(1)+','+p.Y.toFixed(1)).join(' ');
+ let len=0;for(let i=1;i<P.length;i++)len+=Math.hypot(P[i].X-P[i-1].X,P[i].Y-P[i-1].Y);
+ const nodes=P.map((p,i)=>{const up=p.Y>H*.5;const ty=up?p.Y-18:p.Y+28;const anchor=p.X<W*.12?'start':p.X>W*.88?'end':'middle';
+  return `<a href="${p.h}" aria-label="${p.n}: ${p.s}"><circle cx="${p.X}" cy="${p.Y}" r="16" fill="#f7a8c8" opacity=".14"/><circle class="core" cx="${p.X}" cy="${p.Y}" r="${i%3?6:7.5}" fill="#ffe9f1"/><circle cx="${p.X-1.8}" cy="${p.Y-1.8}" r="2" fill="#fff"/>
+   <text x="${p.X}" y="${ty}" text-anchor="${anchor}">${p.n}</text><text class="sub" x="${p.X}" y="${ty+16}" text-anchor="${anchor}">${p.s}</text></a>`}).join('');
+ box.innerHTML=`<svg viewBox="0 0 ${W} ${H}" aria-hidden="false">${dust}<path class="route" d="${d}" fill="none" stroke="#f7a8c8" stroke-opacity=".7" stroke-width="1.6" stroke-linejoin="round" style="--len:${len.toFixed(0)};stroke-dasharray:${len.toFixed(0)}"/>${nodes}</svg>`;
+};
+const ro=new ResizeObserver(draw);ro.observe(box);
+
+const fish=document.getElementById('fish');
+const sec=[['Más','#A9D4D6'],['Menos','#BDEDF4'],['Comenzar','#4FA7A5'],['Dejar','#D6FAFA'],['Seguir','#8EC6C2']];
+const C=80,R=74,pt=a=>[C+R*Math.sin(a*Math.PI/180),C-R*Math.cos(a*Math.PI/180)];
+let f='';sec.forEach(([l,c],i)=>{const a=i*72,[x1,y1]=pt(a),[x2,y2]=pt(a+72),m=(a+36)*Math.PI/180;
+ f+=`<path d="M${C},${C}L${x1.toFixed(1)},${y1.toFixed(1)}A${R},${R} 0 0 1 ${x2.toFixed(1)},${y2.toFixed(1)}Z" fill="${c}" stroke="#fff" stroke-width="1.5"/><text x="${(C+R*.62*Math.sin(m)).toFixed(1)}" y="${(C-R*.62*Math.cos(m)+4).toFixed(1)}" text-anchor="middle" style="fill:#12476B;font-weight:700;font-size:11px">${l}</text>`});
+let st='';for(let i=0;i<10;i++){const a=i*36*Math.PI/180,r=i%2?R*.11:R*.34;st+=(i?'L':'M')+(C+r*Math.sin(a)).toFixed(1)+','+(C-r*Math.cos(a)).toFixed(1)}
+fish.innerHTML=f+`<path d="${st}Z" fill="#0E6B7A"/>`;
+
+const emo=['😄','😌','😐','😴','😰'],cols=['#F2C14E','#5FC9B5','#B4BED0','#9AA6F2','#F08A5D'];
+const days=[[0],[1],[0,1],[2],[3],[1],[0],[2,4],[4],[1],[0],[1],[3],[0]];
+const dg=document.getElementById('diary');let g='',pts=[];
+emo.forEach((e,i)=>g+=`<text x="${22+i*30}" y="20" text-anchor="middle" font-size="14">${e}</text>`);
+days.forEach((ds,k)=>{const y=36+k*14;if(k%7===5)g+=`<rect x="0" y="${y-7}" width="180" height="28" fill="rgba(160,180,255,.08)"/>`;ds.forEach(i=>pts.push([22+i*30,y,cols[i]]))});
+g+=`<polyline points="${pts.map(p=>p[0]+','+p[1]).join(' ')}" fill="none" stroke="rgba(214,224,255,.55)" stroke-width="1"/>`;
+pts.forEach(p=>g+=`<circle cx="${p[0]}" cy="${p[1]}" r="6" fill="${p[2]}" opacity=".2"/><circle cx="${p[0]}" cy="${p[1]}" r="3.2" fill="${p[2]}"/>`);
+dg.innerHTML=g;
+
+const habits=[['📖 Leer 20 minutos','6 de 7 días',.86,'#2f5bea'],['🏋️ Entrenar','2 de 3 días',.67,'#14907f'],['😴 Dormir 8 horas','3 de 7 días',.43,'#c2417a']];
+document.getElementById('rings').innerHTML=habits.map(([n,s,p,c])=>{const r=20,L=2*Math.PI*r;
+ return `<div class="ring"><svg width="52" height="52" viewBox="0 0 52 52" aria-hidden="true"><circle cx="26" cy="26" r="${r}" fill="none" stroke="var(--line)" stroke-width="7"/><circle cx="26" cy="26" r="${r}" fill="none" stroke="${c}" stroke-width="7" stroke-linecap="round" stroke-dasharray="${(L*p).toFixed(1)} ${L.toFixed(1)}" transform="rotate(-90 26 26)"/><text x="26" y="30" text-anchor="middle" font-size="11" font-weight="700" fill="currentColor">${Math.round(p*100)}%</text></svg><div>${n}<small>${s}</small></div></div>`}).join('');
+}
+</script>
+
+</body>
+</html>
