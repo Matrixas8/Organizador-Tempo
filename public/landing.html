@@ -103,10 +103,9 @@ kbd{font:700 13px Figtree,sans-serif;padding:3px 8px;border:1px solid var(--line
 .steps li{counter-increment:s}
 .steps li::before{content:counter(s);display:grid;place-items:center;width:40px;height:40px;border-radius:50%;background:#f7a8c8;color:#2a1020;font:700 18px "Familjen Grotesk",sans-serif;margin-bottom:14px}
 .steps p{color:#c7cee6}
-.close{padding-bottom:clamp(48px,7vw,96px)}
-.close .wrap{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:24px;align-items:end}
+.night.close{margin-top:0;padding-top:clamp(56px,7vw,96px);padding-bottom:clamp(48px,7vw,96px)}
 footer{border-top:1px solid rgba(255,255,255,.12);margin-top:56px;padding-top:24px;display:flex;flex-wrap:wrap;gap:12px 28px;color:#aeb7d6;font-size:14.5px}
-@media(max-width:900px){.hero,.sec{grid-template-columns:1fr}.sec.flip>.copy{order:0}.close .wrap{grid-template-columns:1fr}}
+@media(max-width:900px){.hero,.sec{grid-template-columns:1fr}.sec.flip>.copy{order:0}}
 @media(max-width:600px){nav .links{display:none}nav .btn{margin-left:auto;padding:9px 14px;font-size:15px}.feats,.grid3,.steps{grid-template-columns:1fr}.board{grid-template-columns:repeat(2,minmax(0,1fr))}.duo,.care{grid-template-columns:1fr}.fig{height:380px}.fig text{font-size:12.5px}.fig .sub{display:none}}
 </style>
 </head>
