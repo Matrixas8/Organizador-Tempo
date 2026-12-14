@@ -1,0 +1,9 @@
+# Datos personales
+respaldo/
+*.json.bak
+tempo-*.json
+
+# Archivos de Firebase CLI
+.firebase/
+firebase-debug.log
+firestore-debug.log
